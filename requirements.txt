@@ -1,0 +1,10 @@
+
+flask
+numpy
+pandas
+scikit-learn
+plotly
+matplotlib
+joblib
+python-dotenv
+google-genai

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OddOneOut | Transaction Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>OddOneOut</h2>
+        <p>Transaction Intelligence</p>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">Transactions</a>
+            <a href="#">Risk Analysis</a>
+            <a href="#">AI Insights</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Monitor unusual financial transaction activity.</p>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Transaction Overview</h2>
+            <p>Your transaction intelligence workspace.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Transactions</h3>
+                <p>--</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Unusual Transactions</h3>
+                <p>--</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Risk Level</h3>
+                <p>--</p>
+            </div>
+        </section>
+
+        <section class="upload-section">
+            <h2>Analyse Transactions</h2>
+            <p>Upload a transaction CSV file to begin analysis.</p>
+           <form action="/upload" method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv" required>
+    <button type="submit">Upload Transactions</button>
+</form>
+        </section>
+    </main>
+
+</body>
+</html>

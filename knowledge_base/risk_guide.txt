@@ -1,0 +1,29 @@
+
+FINANCIAL TRANSACTION RISK KNOWLEDGE BASE
+
+1. Unusually High Transaction Amounts
+A transaction significantly larger than a customer's usual transaction pattern may require additional review. Large amounts alone do not confirm fraudulent activity. Consider transaction history, transaction purpose, and other risk indicators.
+
+2. Unusual Transaction Timing
+Transactions occurring during unusual hours, especially late at night or very early in the morning, may require additional monitoring. Timing alone is not proof of suspicious activity.
+
+3. Location Mismatch
+A location mismatch occurs when transaction location information differs from an expected location. This may indicate unusual activity, but can also result from travel, network routing, or inaccurate location data.
+
+4. Multiple Risk Indicators
+A combination of unusual transaction amount, unexpected timing, and location mismatch may indicate elevated risk. Multiple indicators should be reviewed together rather than treated as independent proof of fraud.
+
+5. Anomaly Detection
+Anomaly detection identifies transactions that differ from patterns learned from available data. An anomaly is not necessarily fraudulent. It is a signal that a transaction may deserve further investigation.
+
+6. Risk Scores
+Anomaly scores represent how unusual a transaction appears relative to the model and dataset. A score is not a calibrated probability of fraud and should not be interpreted as a guarantee.
+
+7. Recommended Review Actions
+Review transaction details, compare activity with historical patterns, verify location information, and apply appropriate additional checks before making a decision.
+
+8. False Positives
+Legitimate transactions can be flagged as unusual. Examples include travel purchases, emergency payments, large one-time purchases, and transactions made from a new device or location.
+
+9. Responsible Financial Monitoring
+Automated systems should support human review rather than make unsupported accusations. Transaction classifications should be treated as risk indicators, not final fraud determinations.

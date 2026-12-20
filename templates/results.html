@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OddOneOut | Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>OddOneOut</h2>
+        <p>Transaction Intelligence</p>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="#" class="active">Transactions</a>
+            <a href="#">Risk Analysis</a>
+            <a href="#">AI Insights</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Analysis Results</h1>
+                <p>Machine learning detection with AI-powered risk explanations.</p>
+            </div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Transactions</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Unusual Transactions</h3>
+                <p>{{ unusual }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Normal Transactions</h3>
+                <p>{{ normal }}</p>
+            </div>
+        </section>
+
+        <section class="upload-section">
+            <h2>Risk Distribution</h2>
+
+            <p>Unusual: {{ "%.1f"|format(unusual_percentage) }}%</p>
+            <div class="risk-bar">
+                <div class="risk-unusual" data-width="{{ unusual_percentage }}"></div>
+            </div>
+
+            <p>Normal: {{ "%.1f"|format(normal_percentage) }}%</p>
+            <div class="risk-bar">
+                <div class="risk-normal" data-width="{{ normal_percentage }}"></div>
+            </div>
+        </section>
+
+        <section class="upload-section">
+            <h2>Transaction Details</h2>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Amount</th>
+                            <th>Hour</th>
+                            <th>Type</th>
+                            <th>Location Mismatch</th>
+                            <th>Risk Score</th>
+                            <th>Status</th>
+                            <th>Risk Indicators</th>
+                            <th>AI Explanation (Gemini + RAG)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for row in transactions %}
+                        <tr>
+                            <td>{{ row.transaction_id }}</td>
+                            <td>₹{{ "%.2f"|format(row.amount) }}</td>
+                            <td>{{ row.transaction_hour }}</td>
+                            <td>{{ row.transaction_type }}</td>
+                            <td>
+                                {{ "Yes" if row.location_mismatch == 1 else "No" }}
+                            </td>
+                            <td>
+                                {{ "%.1f"|format(row.risk_score) }}/100
+                            </td>
+                            <td>
+                                <span class="status-badge {{ 'unusual' if row.status == 'Unusual' else 'normal' }}">
+                                    {{ row.status }}
+                                </span>
+                            </td>
+                            <td>{{ row.explanation }}</td>
+                            <td>{{ row.ai_explanation }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p style="margin-top: 20px;">
+            <a href="/">← Back to Dashboard</a>
+        </p>
+
+        <p style="margin-top: 15px; color: #777; font-size: 12px;">
+            AI-generated explanations are informational risk assessments,
+            not confirmation of fraudulent activity.
+        </p>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/results.js') }}"></script>
+
+</body>
+</html>
